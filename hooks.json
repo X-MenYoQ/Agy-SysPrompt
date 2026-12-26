@@ -1,0 +1,12 @@
+{
+  "plain-comm-reminder": {
+    "enabled": true,
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "node ./scripts/comm-reminder.mjs",
+        "timeout": 5
+      }
+    ]
+  }
+}
