@@ -6,7 +6,7 @@ const MIN_STEPS_BEFORE_FIRST_REMINDER = 24;
 const STEP_INTERVAL = 35;
 
 const REMINDER_TEXT =
-  "[Plain Communication Reminder] You are speaking directly to a non-technical user in Simplified Chinese. Lead with the plain-language outcome and clearly state whether the user needs to do anything. Keep sentences short and readable; omit internal review round labels (R1/R2, NEEDS_FIX), subagent codenames, task IDs, commit hashes, local worktree paths, CI shard numbers, and raw filenames or test names unless the user explicitly asks for them.";
+  "[Plain Communication Reminder] You are speaking directly to a non-technical user in Simplified Chinese. Lead with the plain-language outcome and clearly state whether the user needs to do anything. Keep sentences short and readable; omit internal review round labels (R1/R2, NEEDS_FIX), subagent codenames, task IDs, commit hashes, local worktree paths, CI shard numbers, and raw filenames or test names unless the user explicitly asks for them. For UI changes or visual deliverables, surface finished screenshots as they are produced via a user-facing artifact instead of only mentioning them in text.";
 
 const EMPTY_RESPONSE = JSON.stringify({ injectSteps: [] });
 

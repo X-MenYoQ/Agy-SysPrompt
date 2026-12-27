@@ -10,13 +10,14 @@
 
 方案 B 多加了一个极轻量的提醒脚本，只在长对话和压缩后把表达拉回“说人话”，同时自动跳过后台干活的子代理，不干扰它们写代码或查日志。
 
-## 三层结构与上下文开销
+## 四层结构与上下文开销
 
 | 层级 | 文件 | 作用 | 上下文开销 |
 | :--- | :--- | :--- | :--- |
-| 第 1 层：常驻核心 | `rules/communication-core.md`（`always_on`） | 保留 Claude Code 先说结论、正文不塞代码与数字、如实汇报等核心原文，加上非技术中文校准与屏蔽内部日志规则 | 约 1,500 tokens，远低于 Antigravity 20,000 tokens 规则预算 |
-| 第 2 层：按需路由 | `rules/interaction-style.md`（`model_decision`） | 去 AI 客套话、一次只问一个带推荐选项的短问题、开放问题先聊利弊、克制纠错；只有相关场景才读全文 | 平时几乎不占空间（仅一行简介） |
-| 第 3 层：长会话防跑偏 | `hooks.json` + `scripts/comm-reminder.mjs` | 在 `PreInvocation` 事件运行：自动跳过所有子代理；前 24 步不打扰；之后每 35 步提醒一次；检测到上下文压缩后立刻补一次提醒 | 每次触发约 85 tokens |
+| 第 1 层：常驻核心 | `rules/communication-core.md`（`always_on`） | 原封不动保留 Claude Code 先说结论、正文不塞代码与数字、如实汇报等核心原文，加上非技术中文校准与屏蔽内部日志规则 | 约 1,500 tokens，远低于 Antigravity 20,000 tokens 规则预算 |
+| 第 2 层：按需交互 | `rules/interaction-style.md`（`model_decision`） | 去 AI 客套话、一次只问一个带推荐选项的短问题、开放问题先聊利弊、克制纠错；只有相关场景才读全文 | 平时几乎不占空间（仅一行简介） |
+| 第 3 层：按需交付物与截图 | `rules/deliverables-and-visuals.md`（`model_decision`） | 增量引入 Claude Code 官方 `frontend-browser-verification` 与 `SendUserFile` 交付原则，明确本地目录里的前端实机截图与图表不会自动展示，产出后须立即通过面向用户的 artifact 呈现而非只口头汇报 | 平时几乎不占空间（仅一行简介） |
+| 第 4 层：长会话防跑偏 | `hooks.json` + `scripts/comm-reminder.mjs` | 在 `PreInvocation` 事件运行：自动跳过所有子代理；前 24 步不打扰；之后每 35 步提醒一次；检测到上下文压缩后立刻补一次提醒，并在原提醒末尾增量补充「前端截图产出后立即呈给用户」 | 每次触发约 105 tokens |
 
 插件打包的好处是**不覆盖你原有的 `AGENTS.md` 或 `hooks.json`**，在 Antigravity App 的 `Plugins > Installed` 里随时能一键开关或卸载。
 
