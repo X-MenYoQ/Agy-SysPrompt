@@ -5,7 +5,7 @@
 > 请帮我把 GitHub 仓库 `https://github.com/X-MenYQ/Agy-SysPrompt` 安装为我本地的全局 Antigravity 插件（插件名：`plain-comm-style`）。请按以下步骤执行，并在结束后用简洁、非技术的大白话向我汇报结果：
 >
 > 1. **检查 Node.js 环境**：运行 `node -v`，确认已安装 Node.js 18 或更高版本。如果没装或版本过低，请先停下来告诉我怎么安装，或者问我要不要先只装规则文件（不启用 `hooks.json`）。
-> 2. **拉取仓库到临时目录**：把 `https://github.com/X-MenYQ/Agy-SysPrompt` 克隆到一个临时文件夹（如果本地已经有旧克隆就先更新到最新），确认里面包含 `plugin.json`、`hooks.json`、`rules/communication-core.md`、`rules/interaction-style.md`、`rules/deliverables-and-visuals.md`、`scripts/comm-reminder.mjs` 和 `README.md`。
+> 2. **拉取仓库到临时目录**：把 `https://github.com/X-MenYoQ/Agy-SysPrompt` 克隆到一个临时文件夹（如果本地已经有旧克隆就先更新到最新），确认里面包含 `plugin.json`、`hooks.json`、`rules/communication-core.md`、`rules/interaction-style.md`、`rules/deliverables-and-visuals.md`、`rules/concise-substance.md`、`scripts/comm-reminder.mjs` 和 `README.md`。
 > 3. **安装为全局插件**（不要改动我原来的 `AGENTS.md` 或 `hooks.json`）：
 >    - 先检查命令行里有没有 `agy`。如果有，运行 `agy plugin validate --strict <临时目录>` 检查格式；通过后运行 `agy plugin install <临时目录>`（或直接安装 `https://github.com/X-MenYQ/Agy-SysPrompt`），再用 `agy plugin list` 确认 `plain-comm-style` 已启用。
 >    - 如果没有安装 `agy` 命令行，就直接把 `plugin.json`、`hooks.json`、`README.md`、`rules/` 和 `scripts/` 复制到 `%USERPROFILE%\.gemini\config\plugins\plain-comm-style\`（非 Windows 系统则为 `~/.gemini/config/plugins/plain-comm-style/`）。不要把 `.git` 或 `INSTALL_PROMPT.md` 复制进去；如果目标文件夹里已有旧版本，先干净替换里面的这几个文件和目录。同时只读检查 `~/.gemini/config/config.json`，确认里面没有把 `plain-comm-style` 设成 `"enabled": false`（如果有，先告诉我再决定是否改）。
